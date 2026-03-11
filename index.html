@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Justin's Wasservice</title>
+  <meta name="description" content="Professionele auto detailing aan huis door Justin's Wasservice." />
+  <style>
+    :root {
+      --bg: #05070b;
+      --bg-soft: #0b111a;
+      --card: #0f1724;
+      --card-2: #121d2d;
+      --text: #f4f7fb;
+      --muted: #a9b5c7;
+      --line: rgba(120, 169, 255, 0.16);
+      --accent: #2f7cff;
+      --accent-2: #69a2ff;
+      --success: #4dd48f;
+      --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+      --radius: 20px;
+      --radius-sm: 14px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(47, 124, 255, 0.18), transparent 20%),
+        linear-gradient(180deg, #04060a 0%, #060a10 100%);
+      color: var(--text);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font: inherit; }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(14px);
+      background: rgba(5, 7, 11, 0.84);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .logo span { color: var(--accent-2); }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      transition: 0.2s ease;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      color: var(--text);
+      background: rgba(47, 124, 255, 0.12);
+    }
+
+    .nav .nav-cta {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(47, 124, 255, 0.28);
+    }
+
+    .page {
+      display: none;
+      min-height: calc(100vh - 79px);
+      animation: fade 0.25s ease;
+    }
+
+    .page.active { display: block; }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      padding: 88px 0 42px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .glass-card,
+    .content-card,
+    .service-card,
+    .faq-item,
+    .legal-card,
+    .contact-card,
+    .booking-card {
+      background: linear-gradient(180deg, rgba(18, 29, 45, 0.95) 0%, rgba(10, 16, 26, 0.96) 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 34px;
+      min-height: 100%;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(47, 124, 255, 0.12);
+      border: 1px solid rgba(105, 162, 255, 0.18);
+      color: var(--accent-2);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 14px;
+      line-height: 1.06;
+    }
+
+    h1 { font-size: clamp(2.2rem, 6vw, 4.4rem); }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.6rem); }
+    h3 { font-size: 1.18rem; }
+
+    .lead {
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 64ch;
+      white-space: pre-line;
+    }
+
+    .hero-actions,
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .button,
+    .button-secondary,
+    .button-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .button {
+      color: white;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 10px 24px rgba(47, 124, 255, 0.26);
+    }
+
+    .button:hover { transform: translateY(-1px); }
+
+    .button-secondary {
+      color: var(--text);
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .button-ghost {
+      color: var(--accent-2);
+      background: transparent;
+      border-color: rgba(105, 162, 255, 0.24);
+    }
+
+    .glass-card {
+      padding: 28px;
+      display: grid;
+      gap: 18px;
+      align-content: center;
+    }
+
+    .hero-points {
+      display: grid;
+      gap: 14px;
+    }
+
+    .hero-point {
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .hero-point strong { display: block; margin-bottom: 6px; }
+    .hero-point span { color: var(--muted); line-height: 1.6; }
+
+    .section {
+      padding: 26px 0 54px;
+    }
+
+    .section-header {
+      margin-bottom: 20px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-header p,
+    .intro-text,
+    .service-card p,
+    .content-card p,
+    .legal-card p,
+    .faq-item p,
+    .contact-card p,
+    .booking-card p,
+    .footer-note,
+    .footer-column p,
+    .footer-column li,
+    .muted {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .feature-grid,
+    .review-grid,
+    .services-grid,
+    .contact-grid,
+    .legal-grid,
+    .footer-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .feature-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .review-grid,
+    .services-grid,
+    .legal-grid,
+    .footer-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .content-card,
+    .service-card,
+    .legal-card,
+    .contact-card,
+    .booking-card,
+    .faq-item {
+      padding: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      font-size: 0.82rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(105, 162, 255, 0.22);
+      color: var(--accent-2);
+      margin-bottom: 12px;
+    }
+
+    .review-card blockquote {
+      margin: 0 0 18px;
+      color: var(--text);
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+
+    .review-card .name {
+      font-weight: 700;
+    }
+
+    .review-card .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .service-card ul,
+    .legal-card ul,
+    .footer-column ul {
+      padding-left: 18px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .service-card .price {
+      margin-top: 16px;
+      color: var(--accent-2);
+      font-weight: 800;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .faq-item h3,
+    .legal-card h3,
+    .contact-card h3,
+    .booking-card h3,
+    .service-card h3,
+    .content-card h3 { margin-bottom: 10px; }
+
+    .contact-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .link-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .text-link {
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .site-footer {
+      margin-top: 64px;
+      border-top: 1px solid var(--line);
+      background: rgba(2, 4, 8, 0.85);
+    }
+
+    .footer-inner {
+      padding: 36px 0 18px;
+    }
+
+    .footer-column h3,
+    .footer-brand {
+      margin-bottom: 12px;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-column li + li { margin-top: 10px; }
+
+    .footer-column a:hover,
+    .text-link:hover,
+    .nav a:hover { color: white; }
+
+    .footer-bottom {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .cookie-banner {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 1200;
+      display: none;
+    }
+
+    .cookie-banner.visible { display: block; }
+
+    .cookie-inner {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: 20px;
+      background: rgba(10, 16, 26, 0.98);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .cookie-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .feature-grid,
+      .review-grid,
+      .services-grid,
+      .legal-grid,
+      .contact-grid,
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .menu-toggle { display: inline-flex; }
+
+      .nav {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 16px;
+        left: 16px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px;
+        border-radius: 18px;
+        background: rgba(10, 16, 26, 0.98);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+
+      .nav.open { display: flex; }
+      .nav a { text-align: center; }
+
+      .feature-grid,
+      .review-grid,
+      .services-grid,
+      .legal-grid,
+      .contact-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { padding-top: 52px; }
+      .hero-card,
+      .glass-card,
+      .content-card,
+      .service-card,
+      .faq-item,
+      .legal-card,
+      .contact-card,
+      .booking-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#/home" aria-label="Ga naar home">Justin's<span>Wasservice</span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="nav" id="main-nav" aria-label="Hoofdnavigatie">
+        <a href="#/home" data-route="home">Home</a>
+        <a href="#/diensten" data-route="diensten">Diensten</a>
+        <a href="#/over-mij" data-route="over-mij">Over Mij</a>
+        <a href="#/nu-boeken" data-route="nu-boeken" class="nav-cta">Nu boeken</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page" id="page-home">
+      <div class="container hero">
+        <div class="hero-grid">
+          <div class="hero-card">
+            <div class="eyebrow">Premium auto detailing aan huis</div>
+            <h1>Auto detailing aan huis<br>perfectie tot in elk detail</h1>
+            <p class="lead">Professionele reinigingsservice die het beste uit uw auto haalt.
+Binnen 10km GRATIS voorrijden.
+Daarbuiten €0,40 per kilometer vanaf de 10km.
+Boek nu en ervaar het verschil.</p>
+            <div class="hero-actions">
+              <a class="button" href="#/nu-boeken">Nu boeken</a>
+              <a class="button-secondary" href="#/diensten">Mijn diensten</a>
+              <a class="button-ghost" href="#/over-mij">Meer over Justin's Wasservice</a>
+            </div>
+          </div>
+          <aside class="glass-card">
+            <span class="badge">Waarom klanten kiezen voor Justin's Wasservice</span>
+            <div class="hero-points">
+              <div class="hero-point">
+                <strong>Professionele aanpak</strong>
+                <span>Een nette, betrouwbare en klantgerichte service met oog voor detail.</span>
+              </div>
+              <div class="hero-point">
+                <strong>Aan huis mogelijk</strong>
+                <span>Uw auto laten verzorgen op een locatie die voor u het beste uitkomt.</span>
+              </div>
+              <div class="hero-point">
+                <strong>Duidelijke communicatie</strong>
+                <span>Direct contact via telefoon, e-mail of boekingsaanvraag zodra die live staat.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="feature-grid">
+          <article class="content-card">
+            <h3>Ervaring</h3>
+            <p>Plaats hier later uw eigen tekst over ervaring, expertise en werkwijze.</p>
+          </article>
+          <article class="content-card">
+            <h3>Kwaliteit</h3>
+            <p>Plaats hier later uw eigen tekst over materiaalgebruik, afwerking en resultaat.</p>
+          </article>
+          <article class="content-card">
+            <h3>Tevredenheid</h3>
+            <p>Plaats hier later uw eigen tekst over klantgerichtheid, service en verwachtingen.</p>
+          </article>
+          <article class="content-card">
+            <h3>Voorrijkosten</h3>
+            <p>Plaats hier later uw eigen tekst over afstanden, voorwaarden en aanvullende informatie.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="section-header">
+          <div>
+            <span class="badge">Reviews</span>
+            <h2>Wat klanten zeggen</h2>
+          </div>
+        </div>
+        <div class="review-grid">
+          <article class="content-card review-card">
+            <blockquote>“Hier kunt u later een eerste review plaatsen van een tevreden klant.”</blockquote>
+            <div class="name">Naam klant</div>
+            <div class="meta">Plaats / behandeling</div>
+          </article>
+          <article class="content-card review-card">
+            <blockquote>“Hier kunt u later een tweede review plaatsen met uw eigen tekst.”</blockquote>
+            <div class="name">Naam klant</div>
+            <div class="meta">Plaats / behandeling</div>
+          </article>
+          <article class="content-card review-card">
+            <blockquote>“Hier kunt u later een derde review plaatsen om vertrouwen op te bouwen.”</blockquote>
+            <div class="name">Naam klant</div>
+            <div class="meta">Plaats / behandeling</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-diensten">
+      <div class="container section" style="padding-top: 72px;">
+        <div class="section-header">
+          <div>
+            <span class="badge">Diensten</span>
+            <h2>Mijn diensten</h2>
+            <p>Hier staan uw 5 diensten overzichtelijk op één pagina. Pas de teksten, prijzen en inhoud later zelf aan.</p>
+          </div>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="badge">Dienst 1</span>
+            <h3>Interieurreiniging</h3>
+            <p>Beschrijf hier wat inbegrepen is bij deze dienst.</p>
+            <ul>
+              <li>Onderdeel 1</li>
+              <li>Onderdeel 2</li>
+              <li>Onderdeel 3</li>
+            </ul>
+            <div class="price">Prijs invullen</div>
+          </article>
+          <article class="service-card">
+            <span class="badge">Dienst 2</span>
+            <h3>Exterieurreiniging</h3>
+            <p>Beschrijf hier wat inbegrepen is bij deze dienst.</p>
+            <ul>
+              <li>Onderdeel 1</li>
+              <li>Onderdeel 2</li>
+              <li>Onderdeel 3</li>
+            </ul>
+            <div class="price">Prijs invullen</div>
+          </article>
+          <article class="service-card">
+            <span class="badge">Dienst 3</span>
+            <h3>Complete detailbehandeling</h3>
+            <p>Beschrijf hier wat inbegrepen is bij deze dienst.</p>
+            <ul>
+              <li>Onderdeel 1</li>
+              <li>Onderdeel 2</li>
+              <li>Onderdeel 3</li>
+            </ul>
+            <div class="price">Prijs invullen</div>
+          </article>
+          <article class="service-card">
+            <span class="badge">Dienst 4</span>
+            <h3>Polijsten / lakverzorging</h3>
+            <p>Beschrijf hier wat inbegrepen is bij deze dienst.</p>
+            <ul>
+              <li>Onderdeel 1</li>
+              <li>Onderdeel 2</li>
+              <li>Onderdeel 3</li>
+            </ul>
+            <div class="price">Prijs invullen</div>
+          </article>
+          <article class="service-card">
+            <span class="badge">Dienst 5</span>
+            <h3>Maatwerk behandeling</h3>
+            <p>Beschrijf hier wat inbegrepen is bij deze dienst.</p>
+            <ul>
+              <li>Onderdeel 1</li>
+              <li>Onderdeel 2</li>
+              <li>Onderdeel 3</li>
+            </ul>
+            <div class="price">Prijs invullen</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-over-mij">
+      <div class="container section" style="padding-top: 72px;">
+        <div class="section-header">
+          <div>
+            <span class="badge">Over mij</span>
+            <h2>Meer over Justin's Wasservice</h2>
+          </div>
+        </div>
+        <article class="content-card">
+          <p class="intro-text">Hier kunt u later uw eigen verhaal plaatsen. Denk aan wie u bent, waarom u dit bedrijf bent gestart, waar u voor staat en wat klanten van u mogen verwachten. Deze pagina is volledig klaar om later zelf aan te passen.</p>
+          <div class="button-row">
+            <a class="button" href="#/nu-boeken">Nu boeken</a>
+            <a class="button-secondary" href="#/diensten">Bekijk diensten</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="page-nu-boeken">
+      <div class="container section" style="padding-top: 72px;">
+        <div class="section-header">
+          <div>
+            <span class="badge">Nu boeken</span>
+            <h2>Boekingspagina</h2>
+          </div>
+        </div>
+        <article class="booking-card">
+          <h3>Deze pagina wordt op dit moment gemaakt</h3>
+          <p>De online boekingsfunctie is nog in ontwikkeling. Tot die tijd kunt u op meerdere manieren contact opnemen om een afspraak te maken of meer informatie te krijgen.</p>
+          <div class="link-list">
+            <a class="text-link" href="mailto:justinfabrie1@gmail.com?subject=Boekingsaanvraag%20Justin%27s%20Wasservice">E-mail sturen naar justinfabrie1@gmail.com</a>
+            <a class="text-link" href="tel:+31624345728">Bel naar +31 6 24345728</a>
+            <a class="text-link" href="#/diensten">Bekijk eerst mijn diensten</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="page-faq">
+      <div class="container section" style="padding-top: 72px;">
+        <div class="section-header">
+          <div>
+            <span class="badge">FAQ</span>
+            <h2>Veelgestelde vragen</h2>
+            <p>Deze vragen en antwoorden kunt u later volledig zelf aanpassen.</p>
+          </div>
+        </div>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>Wat doet Justin's Wasservice precies?</h3>
+            <p>Hier komt later uw eigen antwoord over uw diensten en werkwijze.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Werkt u op locatie of aan huis?</h3>
+            <p>Hier komt later uw eigen antwoord over uw werkgebied en mogelijkheden.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Hoe kan ik een afspraak maken?</h3>
+            <p>Hier komt later uw eigen antwoord over boeken, contact opnemen en beschikbaarheid.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Wat zijn de voorrijkosten?</h3>
+            <p>Hier komt later uw eigen antwoord over gratis voorrijden binnen 10km en de kilometerprijs daarbuiten.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Hoe lang duurt een behandeling gemiddeld?</h3>
+            <p>Hier komt later uw eigen antwoord over tijdsduur per dienst.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-algemene-voorwaarden">
+      <div class="container section" style="padding-top: 72px;">
+        <div class="section-header">
+          <div>
+            <span class="badge">Algemene voorwaarden</span>
+            <h2>Algemene voorwaarden</h2>
+            <p>Onderstaande inhoud is een algemene basisopzet en moet nog worden gecontroleerd en aangepast op uw werkwijze.</p>
+          </div>
+        </div>
+        <div class="legal-grid">
+          <article class="legal-card">
+            <h3>1. Algemeen</h3>
+            <p>Justin's Wasservice levert auto detailing- en reinigingsdiensten aan particuliere en zakelijke klanten volgens gemaakte afspraken.</p>
+          </article>
+          <article class="legal-card">
+            <h3>2. Afspraken en annuleren</h3>
+            <p>Afspraken worden in overleg ingepland. Annuleren of verplaatsen dient tijdig te gebeuren. Vul hier later uw eigen annuleringsvoorwaarden in.</p>
+          </article>
+          <article class="legal-card">
+            <h3>3. Betaling</h3>
+            <p>Betaling vindt plaats volgens de afgesproken methode en termijn. Vul hier later uw eigen betalingsvoorwaarden in.</p>
+          </article>
+          <article class="legal-card">
+            <h3>4. Werkzaamheden</h3>
+            <p>De werkzaamheden worden naar beste inzicht en vermogen uitgevoerd. Resultaten kunnen afhankelijk zijn van de staat van het voertuig.</p>
+          </article>
+          <article class="legal-card">
+            <h3>5. Aansprakelijkheid</h3>
+            <p>Justin's Wasservice is niet aansprakelijk voor schade buiten wettelijke verplichtingen om, behalve bij opzet of grove nalatigheid. Laat dit later juridisch controleren.</p>
+          </article>
+          <article class="legal-card">
+            <h3>6. Overig</h3>
+            <p>Vul hier later aanvullende bepalingen in die voor uw bedrijf en klanten belangrijk zijn.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-privacybeleid">
+      <div class="container section" style="padding-top: 72px;">
+        <div class="section-header">
+          <div>
+            <span class="badge">Privacybeleid</span>
+            <h2>Privacybeleid</h2>
+            <p>Dit is een standaard basisversie die u later zelf moet controleren en aanvullen.</p>
+          </div>
+        </div>
+        <article class="legal-card">
+          <h3>Verwerking van gegevens</h3>
+          <p>Justin's Wasservice kan persoonsgegevens verwerken wanneer u contact opneemt, een afspraak aanvraagt of gebruikmaakt van de website. Denk hierbij aan naam, telefoonnummer, e-mailadres en eventuele informatie die u zelf verstrekt.</p>
+          <h3>Doel van verwerking</h3>
+          <p>De gegevens worden uitsluitend gebruikt om contact op te nemen, diensten uit te voeren, afspraken te plannen en de dienstverlening te verbeteren.</p>
+          <h3>Bewaartermijn</h3>
+          <p>Gegevens worden niet langer bewaard dan noodzakelijk is voor het doel waarvoor ze zijn verzameld, tenzij een wettelijke bewaarplicht geldt.</p>
+          <h3>Delen met derden</h3>
+          <p>Persoonsgegevens worden niet verkocht aan derden. Gegevens worden alleen gedeeld als dit nodig is voor de uitvoering van de dienstverlening of om te voldoen aan wettelijke verplichtingen.</p>
+          <h3>Uw rechten</h3>
+          <p>U heeft het recht om uw gegevens in te zien, te corrigeren of te laten verwijderen. Neem hiervoor contact op via justinfabrie1@gmail.com.</p>
+          <h3>Cookies</h3>
+          <p>Deze website kan functionele en analytische cookies gebruiken om de website goed te laten werken en de ervaring te verbeteren.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <div class="footer-brand logo">Justin's<span>Wasservice</span></div>
+          <p>Professionele auto detailing aan huis met een strakke, moderne en betrouwbare uitstraling.</p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Snelle links</h3>
+          <ul>
+            <li><a href="#/home">Home</a></li>
+            <li><a href="#/diensten">Diensten</a></li>
+            <li><a href="#/nu-boeken">Nu Boeken</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Bronnen</h3>
+          <ul>
+            <li><a href="#/faq">FAQ</a></li>
+            <li><a href="#/algemene-voorwaarden">Algemene Voorwaarden</a></li>
+            <li><a href="#/privacybeleid">Privacybeleid</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Neem contact op</h3>
+          <ul>
+            <li><a href="mailto:justinfabrie1@gmail.com?subject=Contact%20via%20Justin%27s%20Wasservice">justinfabrie1@gmail.com</a></li>
+            <li><a href="tel:+31624345728">+31 6 24345728</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">© 2025 Justin's Wasservice. Alle rechten voorbehouden.</div>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" id="cookieBanner" aria-live="polite">
+    <div class="cookie-inner">
+      <strong>Cookies</strong>
+      <p class="muted">Deze website gebruikt cookies om de website goed te laten werken en om de gebruikerservaring te verbeteren. U kunt uw voorkeur opslaan of alle cookies accepteren.</p>
+      <div class="cookie-actions">
+        <button class="button" id="acceptCookies">Alles accepteren</button>
+        <button class="button-secondary" id="declineCookies">Alleen noodzakelijk</button>
+        <button class="button-ghost" id="saveCookiePrefs">Voorkeur opslaan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pages = [
+      'home',
+      'diensten',
+      'over-mij',
+      'nu-boeken',
+      'faq',
+      'algemene-voorwaarden',
+      'privacybeleid'
+    ];
+
+    const nav = document.getElementById('main-nav');
+    const menuToggle = document.querySelector('.menu-toggle');
+
+    function getRoute() {
+      const hash = window.location.hash.replace('#/', '').trim();
+      return pages.includes(hash) ? hash : 'home';
+    }
+
+    function setActivePage() {
+      const route = getRoute();
+
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+
+      const activePage = document.getElementById(`page-${route}`);
+      if (activePage) activePage.classList.add('active');
+
+      document.querySelectorAll('[data-route]').forEach(link => {
+        link.classList.toggle('active', link.dataset.route === route);
+      });
+
+      if (nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('hashchange', setActivePage);
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!window.location.hash) {
+        window.location.hash = '#/home';
+      }
+      setActivePage();
+      initCookies();
+    });
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    const cookieBanner = document.getElementById('cookieBanner');
+    const acceptCookies = document.getElementById('acceptCookies');
+    const declineCookies = document.getElementById('declineCookies');
+    const saveCookiePrefs = document.getElementById('saveCookiePrefs');
+
+    function initCookies() {
+      const existing = localStorage.getItem('jws-cookie-consent');
+      if (!existing) {
+        cookieBanner.classList.add('visible');
+      }
+    }
+
+    function saveConsent(value) {
+      localStorage.setItem('jws-cookie-consent', value);
+      cookieBanner.classList.remove('visible');
+    }
+
+    acceptCookies.addEventListener('click', () => saveConsent('accepted'));
+    declineCookies.addEventListener('click', () => saveConsent('necessary-only'));
+    saveCookiePrefs.addEventListener('click', () => saveConsent('preferences-saved'));
+  </script>
+</body>
+</html>
